@@ -432,7 +432,7 @@ const PROFILE_PREFERENCE: [Profile; 8] = [
     Profile::High4444_12,
 ];
 
-/// Pick the first profile (in [`PROFILE_PREFERENCE`] order — Light
+/// Pick the first profile (in `PROFILE_PREFERENCE` order — Light
 /// families first, then Main, then High) whose full constraint set the
 /// stream satisfies, falling back to [`Profile::Unrestricted`] when no
 /// listed profile admits the stream (e.g. 4:2:0 chroma or a slice

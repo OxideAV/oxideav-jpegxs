@@ -18,8 +18,8 @@
 //!
 //! `D[p,b]` values for bands that don't exist in this precinct are
 //! reported as `0` in the parsed structure — a benign default that
-//! matches the spec's "the same number of D[p,b] fields shall be
-//! present, regardless of the values of the Dr[p,s] fields and
+//! matches the spec's "the same number of `D[p,b]` fields shall be
+//! present, regardless of the values of the `Dr[p,s]` fields and
 //! regardless whether some bands are not included at all because the
 //! last precinct is partially cut off" note. (Annex C.2 says the field
 //! must still be present; whether the band physically participates is

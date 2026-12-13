@@ -227,7 +227,7 @@ impl PictureHeader {
         self.nc as usize
     }
 
-    /// Whether this is the lossless coding mode (Table A.8: Bw=B[0],
+    /// Whether this is the lossless coding mode (Table A.8: Bw=`B[0]`,
     /// Fq=0).
     pub fn is_lossless(&self) -> bool {
         self.fq == 0

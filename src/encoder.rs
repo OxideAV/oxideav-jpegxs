@@ -17,7 +17,7 @@
 //!   quantizer.** A new `q` parameter sets the precinct-level
 //!   `Q[p]` (`0..=15`) which in turn drives the per-band truncation
 //!   `T[p,b] = clamp(Q[p] - G[b] - r, 0, 15)`. The quantization index
-//!   `v[p,λ,b,x]` is computed by [`forward_quant_index`], which selects
+//!   `v[p,λ,b,x]` is computed by `forward_quant_index`, which selects
 //!   the quantizer matching the picture-header `Qpih`: deadzone
 //!   (`Qpih = 0`, Annex D.4 Table D.3 — `v = |c| >> T`, reconstructed at
 //!   the half-bucket offset `((1 << T) >> 1)`) or uniform (`Qpih = 1`,
@@ -898,7 +898,7 @@ pub fn encode_planar_star_tetrix(
 /// `e1`, `e2` are the CTS chroma-weighting exponents (0..=3); `cf` is
 /// the CTS extent (0 = full, 3 = in-line). `ct` is the CFA pattern type
 /// per Table F.9 (0 = RGGB, 1 = GRBG). All four parameters share the
-/// 8-bit form's validation in [`EncodeConfig::validate`].
+/// 8-bit form's validation in `EncodeConfig::validate`.
 ///
 /// Lossy Star-Tetrix high-bit-depth (`q > 0`) is a follow-up round —
 /// the inner `encode_planar_inner_bd` already accepts `q > 0` with
@@ -1023,7 +1023,7 @@ pub fn encode_planar_star_tetrix_highbd(
 /// lossless path), `bd = 8` (use [`encode_planar_star_tetrix`] with
 /// `q > 0`), `bd > 16`, and any plane-count `!= 4`. `e1`, `e2`, `cf`,
 /// `ct` share the same validation as the 8-bit / lossless high-bit-
-/// depth forms (in [`EncodeConfig::validate`]).
+/// depth forms (in `EncodeConfig::validate`).
 #[allow(clippy::too_many_arguments)]
 #[deprecated(
     note = "use oxideav_jpegxs::encode / encode_components with EncodeOptions (IMAGE_CRATE_API)"
@@ -1611,7 +1611,7 @@ pub fn encode_planar_highprec_lossy(
 
 /// Lossy 4:4:4 encode driven by the **content-adaptive WGT weights** from
 /// ISO/IEC 21122-1:2022 Annex H (the PSNR-optimized `(G[b], P[b])` example
-/// tables, [`annex_h_weights`]) rather than the encoder's default plain
+/// tables, `annex_h_weights`) rather than the encoder's default plain
 /// gains + `P[b] = b` priorities.
 ///
 /// Annex H supplies tables H.1 / H.2 / H.3 for the 4:4:4, RCT-enabled
@@ -1700,7 +1700,7 @@ pub fn encode_planar_lossy_annex_h(
 /// In the 4:2:0 tables H.7 / H.8 some band indices are non-existent
 /// (`bx[β,i] = 0`, the spec's `-*` slots): the WGT marker loop emits one
 /// `(G[b], P[b])` pair per *existing* band only (Annex A.4.11), and
-/// [`annex_h_weights`] already drops those slots so the supplied vectors are in
+/// `annex_h_weights` already drops those slots so the supplied vectors are in
 /// the encoder's existing-band emission order. The decoder reads the identical
 /// `(G[b], P[b])` off the wire and reconstructs the same
 /// `T[p,b] = clamp(Q[p] − G[b] − r, 0, 15)` (Annex C.6.2 Table C.10), so the
@@ -1949,7 +1949,7 @@ pub fn encode_planar_highbd(
 /// the matching deadzone inverse (Annex D.2, `Qpih = 0`).
 ///
 /// Bit depth is orthogonal to quantization here: the forward quantizer
-/// ([`forward_quant_index`]) and the inverse dequantizer both operate on
+/// (`forward_quant_index`) and the inverse dequantizer both operate on
 /// `i32` wavelet coefficients regardless of `B[i]`, so the only bit-depth-
 /// dependent pieces remain the level shift and the `u16`-LE plane packing —
 /// exactly as on the round-118 lossless path. The reconstructed plane is
@@ -2591,7 +2591,7 @@ pub fn encode_planar_hsl_qslice(
 /// Np,y` at `Cw = 0`); any entry `> 15`; any non-zero entry with
 /// `q_precincts` already validated against `Fq = 8` derived from
 /// presence of any non-zero entry; plus the standard
-/// [`EncodeConfig::validate`] errors (`cpih` / `nlx` / `nly` / plane
+/// `EncodeConfig::validate` errors (`cpih` / `nlx` / `nly` / plane
 /// sizes).
 #[allow(clippy::too_many_arguments)]
 #[deprecated(
@@ -2660,7 +2660,7 @@ pub fn encode_planar_qpr(
 /// `r_precincts.len()` must equal `Np,y × Np,x` (here `Np,y` because
 /// `Cw = 0`). Each entry is in `0..=NL - 1` where `NL = Nc × Nβ` is the
 /// total band count (Annex B.6 NL definition with `Sd = 0`). Out-of-range
-/// entries are rejected with [`crate::JpegXsError::Invalid`].
+/// entries are rejected with `crate::JpegXsError::Invalid`.
 ///
 /// **Wire impact:** the per-precinct `R` byte (precinct header field
 /// `R[p]`, Annex C.2 Table C.1) carries the override. The decoder reads
@@ -2690,7 +2690,7 @@ pub fn encode_planar_qpr(
 ///
 /// **Errors:** wrong-length `r_precincts` (must equal
 /// `Np,y × Np,x = Np,y` at `Cw = 0`); any entry exceeding `NL − 1`; plus
-/// the standard [`EncodeConfig::validate`] errors (`cpih` / `nlx` /
+/// the standard `EncodeConfig::validate` errors (`cpih` / `nlx` /
 /// `nly` / plane sizes).
 #[allow(clippy::too_many_arguments)]
 #[deprecated(
@@ -2800,7 +2800,7 @@ pub fn encode_planar_rpr(
 /// **Errors:** wrong-length `q_precincts` or `r_precincts` (each must
 /// equal `Np,y × Np,x = Np,y` at `Cw = 0`); any `q_precincts[p] > 15`;
 /// any `r_precincts[p] > NL − 1`; both vectors empty; plus the
-/// standard [`EncodeConfig::validate`] errors (`cpih` / `nlx` / `nly`
+/// standard `EncodeConfig::validate` errors (`cpih` / `nlx` / `nly`
 /// / plane sizes).
 #[allow(clippy::too_many_arguments)]
 #[deprecated(
@@ -2886,7 +2886,7 @@ pub fn encode_planar_qpr_rpr(
 /// 2. **Uniform-`Q` bisect.** Find the smallest uniform
 ///    `Q ∈ 1..=15` whose output fits in `target_bytes`. If even
 ///    `Q = 15` overshoots, return `[15; n_slices]` with a
-///    [`JpegXsError::Invalid`] error tagged with the actual
+///    `JpegXsError::Invalid` error tagged with the actual
 ///    encoded length so the caller can surface the budget violation.
 /// 3. **Per-slice relaxation.** Sort slices by spatial activity
 ///    ascending (`Σ |row[r+1][c] − row[r][c]|` summed over every
@@ -2913,8 +2913,8 @@ pub fn encode_planar_qpr_rpr(
 /// * Any of the validation errors [`encode_planar_hsl_qslice`] would
 ///   produce (invalid `cpih`, `nlx`/`nly` out of range, plane size
 ///   mismatch, etc.).
-/// * [`crate::JpegXsError::Invalid`] when `target_bytes == 0`.
-/// * [`crate::JpegXsError::Invalid`] when even `q_slices = [15; n_slices]`
+/// * `crate::JpegXsError::Invalid` when `target_bytes == 0`.
+/// * `crate::JpegXsError::Invalid` when even `q_slices = [15; n_slices]`
 ///   overshoots the budget. The error message reports the actual
 ///   encoded length so the caller knows how far over they are.
 #[allow(clippy::too_many_arguments)]
@@ -3330,7 +3330,7 @@ fn slice_activity(planes: &[Vec<u8>], width: u16, y0: u32, y1: u32) -> u64 {
 ///    even that overshoots `target_bytes`, the budget is unreachable
 ///    by `R[p]` alone (lower `q` or `pick_q_slices_for_target_bytes`
 ///    can still help) — return a
-///    [`crate::JpegXsError::Invalid`] error tagged with the actual
+///    `crate::JpegXsError::Invalid` error tagged with the actual
 ///    encoded length so the caller knows how far over they are.
 /// 2. **Scan `R[p] = NL-1` down to `1`.** Return the first `R[p]`
 ///    whose codestream fits. The scan terminates trivially when
@@ -3372,8 +3372,8 @@ fn slice_activity(planes: &[Vec<u8>], width: u16, y0: u32, y1: u32) -> u64 {
 /// * Any of the validation errors [`encode_planar_rp`] would produce
 ///   (invalid `cpih`, `nlx`/`nly` out of range, plane size mismatch,
 ///   etc.).
-/// * [`crate::JpegXsError::Invalid`] when `target_bytes == 0`.
-/// * [`crate::JpegXsError::Invalid`] when even `R[p] = 0` overshoots
+/// * `crate::JpegXsError::Invalid` when `target_bytes == 0`.
+/// * `crate::JpegXsError::Invalid` when even `R[p] = 0` overshoots
 ///   the budget. The error message reports the actual encoded length
 ///   so the caller knows how far over they are.
 #[allow(clippy::too_many_arguments)]
@@ -3524,7 +3524,7 @@ pub fn encode_planar_rp_target_bytes(
 /// encoder already plumbs all four parameters through
 /// `encode_planar_inner_bd`).
 ///
-/// Errors: validation errors from [`EncodeConfig::validate`] (wrong
+/// Errors: validation errors from `EncodeConfig::validate` (wrong
 /// `q_slices` length, entries > 15, `R[p] >= NL`, etc.).
 #[allow(clippy::too_many_arguments)]
 #[deprecated(
@@ -4371,7 +4371,7 @@ pub fn encode_planar_hsl_qslice_rp_target_bytes_highbd(
 /// engages the deadzone / uniform (per `qpih`) lossy path.
 ///
 /// Returns the signed codestream plus the picked `(Level, Sublevel)`.
-/// [`Profile::Unrestricted`] is rejected — an unrestricted stream needs
+/// [`Profile::Unrestricted`](crate::profile::Profile::Unrestricted) is rejected — an unrestricted stream needs
 /// no profile shaping; use any other entry point plus
 /// [`crate::signalling::declare_auto`].
 #[allow(clippy::too_many_arguments)]
@@ -9746,8 +9746,8 @@ fn compute_precinct_row_ranges(height: u16, nly: u8) -> Vec<(u32, u32)> {
 /// **Errors:**
 /// * Any of the validation errors [`encode_planar_qpr_rpr`] would
 ///   produce.
-/// * [`crate::JpegXsError::Invalid`] when `target_bytes == 0`.
-/// * [`crate::JpegXsError::Invalid`] when even `q_precincts = [15;
+/// * `crate::JpegXsError::Invalid` when `target_bytes == 0`.
+/// * `crate::JpegXsError::Invalid` when even `q_precincts = [15;
 ///   n]` + `r_precincts = [0; n]` overshoots the budget.
 #[allow(clippy::too_many_arguments)]
 #[deprecated(

@@ -262,7 +262,7 @@ fn significance_subpacket_bytes(
 ///
 /// `packets` lists every non-empty packet of the precinct in wire
 /// order with its `Lcnt[p,s]`, `Dr[p,s]`, and inclusion list. `Lsig`
-/// is inferred via [`significance_subpacket_bytes`].
+/// is inferred via `significance_subpacket_bytes`.
 #[must_use]
 pub fn bitplane_buffer_bound_satisfied(
     geom: &PrecinctGeometry,
@@ -356,7 +356,7 @@ pub struct PacketWireSize<'a> {
     /// significance subpacket, Annex C.3).
     pub dr: u8,
     /// `I[p,b,λ,s]` — the (band, line) pairs this packet covers, used to
-    /// infer `Lsig[p,s]` via [`significance_subpacket_bytes`].
+    /// infer `Lsig[p,s]` via `significance_subpacket_bytes`.
     pub entries: &'a [PacketEntry],
 }
 
@@ -433,7 +433,7 @@ fn data_subpacket_bytes(
 /// `precinct` supplies `Q[p]`, `R[p]`, and `D[p,b]`; the per-band
 /// truncation `T[p,b]` is computed from those plus the WGT gains /
 /// priorities in `geom` via [`precinct_truncation`]. See
-/// [`data_subpacket_bytes`] for the bit-accounting; this is the public
+/// `data_subpacket_bytes` for the bit-accounting; this is the public
 /// entry point that resolves the truncation first.
 ///
 /// The returned value is the byte-padded data-subpacket size **before**
@@ -556,7 +556,7 @@ fn sign_subpacket_bytes(geom: &PrecinctGeometry, pkt: &PacketSignInfo<'_>) -> u6
 /// The sign subpacket is present only when `Fs == 1`; when `Fs == 0`
 /// the signs ride the data subpacket (counted by [`infer_ldat`]) and the
 /// sign subpacket does not exist, so this returns `0` in that case. See
-/// [`sign_subpacket_bytes`] for the bit-accounting.
+/// `sign_subpacket_bytes` for the bit-accounting.
 ///
 /// The returned value is the byte-padded sign-subpacket size **before**
 /// any optional trailing filler bytes (Annex C.5.5 NOTE 1: the filler
@@ -740,7 +740,7 @@ pub fn count_subpacket_filler_bytes(
 ///
 /// * the packet header bytes (`header_bytes`, 5 short / 7 long),
 /// * the inferred significance subpacket size `Lsig[p,s]`
-///   ([`significance_subpacket_bytes`]) — un-signalled but reconstructed
+///   (`significance_subpacket_bytes`) — un-signalled but reconstructed
 ///   bit-for-bit the same way the decoder consumes it,
 /// * the bitplane-count subpacket size `Lcnt[p,s]`,
 /// * the data subpacket size `Ldat[p,s]`,

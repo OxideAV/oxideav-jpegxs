@@ -4,7 +4,7 @@
 //! header. A packet header is only emitted if the packet is
 //! non-empty (i.e. at least one `I[p,b,λ,s]` is set, see Annex B.7);
 //! the round-3 entropy decoder takes that decision from the caller-
-//! supplied [`PacketLayout`].
+//! supplied `PacketLayout`.
 //!
 //! Two header forms exist (Table C.3):
 //!

@@ -13,7 +13,7 @@
 //!   Component layout per Table F.2: input component 0 is luma (Y),
 //!   1 is Cb, 2 is Cr; output component 0 is red, 1 is green, 2 is
 //!   blue. Components ≥ 3 are passed through unchanged (Annex F.2,
-//!   Table F.1: "Set Ω[c,x,y] = O[c,x,y] for all components c≥3").
+//!   Table F.1: "Set `Ω[c,x,y]` = `O[c,x,y]` for all components c≥3").
 //!
 //! * [`inverse_star_tetrix`] — Annex F.5, Tables F.4 / F.5 / F.6 / F.7
 //!   / F.8. Cpih == 3. Four-component CFA-pixel decoder that combines
@@ -147,7 +147,7 @@ pub fn forward_rct(planes: &mut [&mut [i32]], wf: usize, hf: usize) -> Result<()
 }
 
 /// Inverse Star-Tetrix transform (Cpih == 3) — Annex F.5, Tables F.4 /
-/// F.5 / F.6 / F.7 / F.8 plus the [`access`] reflection from Table
+/// F.5 / F.6 / F.7 / F.8 plus the `access` reflection from Table
 /// F.12 and the super-pixel look-up tables in Tables F.9 / F.10 /
 /// F.11.
 ///
@@ -161,8 +161,8 @@ pub fn forward_rct(planes: &mut [&mut [i32]], wf: usize, hf: usize) -> Result<()
 /// `inv_delta_step` → `inv_Y_step` → `inv_CbCr_step`) in order,
 /// double-buffering the intermediate band arrays `ω1`, `ω2`, `ω3`,
 /// `ω4`, then assigns the final outputs `Ω[c, x, y]` per Table F.4
-/// (the component re-order: Ω[0]=ω4[2] red, Ω[1]=ω4[3] G1,
-/// Ω[2]=ω4[0] G2, Ω[3]=ω4[1] blue).
+/// (the component re-order: `Ω[0]`=`ω4[2]` red, `Ω[1]`=`ω4[3]` G1,
+/// `Ω[2]`=`ω4[0]` G2, `Ω[3]`=`ω4[1]` blue).
 ///
 /// The lifting filters are bit-exact with the floor-divides
 /// (arithmetic right shifts) the spec specifies — note that for

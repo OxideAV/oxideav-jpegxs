@@ -96,7 +96,7 @@ pub struct PrecinctPlan {
     /// components (sy=2 / 4) the picture-β slot can map to a different
     /// chroma-local-β per Annex B.4 (e.g. picture β=7 = HL1,1 maps to
     /// chroma's local β=5 for NL=5/2 4:2:0 per Figure B.2). `u32::MAX`
-    /// for slots that don't exist for the component (bx[β,i] = 0).
+    /// for slots that don't exist for the component (`bx[β,i]` = 0).
     pub band_local_beta: Vec<u32>,
 }
 
