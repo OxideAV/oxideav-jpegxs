@@ -3681,6 +3681,12 @@ also passes 149 tests (was 140).
 
 ## Unreleased — encoder round 2 (multi-component RCT + multi-decomp + odd dims)
 
+## [0.0.11](https://github.com/OxideAV/oxideav-jpegxs/compare/v0.0.10...v0.0.11) - 2026-12-27
+
+### Other
+
+- Require oxideav-core 0.3
+
 ## [0.0.10](https://github.com/OxideAV/oxideav-jpegxs/compare/v0.0.9...v0.0.10) - 2026-12-13
 
 ### Other
