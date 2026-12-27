@@ -16,7 +16,7 @@ path = ".."
 
 # The `demux` target drives the framework containers.
 [dependencies.oxideav-core]
-version = "0.1"
+version = "0.3"
 
 # The fuzz harness is its own workspace root: the crate lives inside the
 # oxideav umbrella checkout during development, and the umbrella must
